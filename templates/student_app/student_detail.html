@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.full_name }} - Student Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Student Details</h4>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'student_update' student.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'student_list' %}" class="btn btn-secondary btn-sm">Back to List</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Personal Information</h5>
+                        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+                        <p><strong>Full Name:</strong> {{ student.full_name }}</p>
+                        <p><strong>Email:</strong> {{ student.email }}</p>
+                        <p><strong>Phone:</strong> {{ student.phone }}</p>
+                        <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Academic Information</h5>
+                        <p><strong>Department:</strong> {{ student.get_department_display }}</p>
+                        <p><strong>Grade:</strong> {{ student.get_grade_display }}</p>
+                        <p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+                        <p><strong>Created:</strong> {{ student.created_at|date:"M d, Y" }}</p>
+                        <p><strong>Last Updated:</strong> {{ student.updated_at|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h5>Address</h5>
+                        <p>{{ student.address|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Marks</h5>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'student_marks_report' student.pk %}" class="btn btn-outline-secondary btn-sm">View Detailed Report</a>
+                    <a href="{% url 'add_mark' student.pk %}" class="btn btn-primary btn-sm">+ Add Mark</a>
+                </div>
+            </div>
+            <div class="card-body">
+                {% with marks=student.marks.all %}
+                    {% if marks %}
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Exam Type</th>
+                                        <th class="text-end">Marks</th>
+                                        <th>Grade</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for mark in marks %}
+                                        <tr>
+                                            <td>{{ mark.subject.name }} <span class="text-muted">({{ mark.subject.code }})</span></td>
+                                            <td>{{ mark.get_exam_type_display }}</td>
+                                            <td class="text-end">{{ mark.marks_obtained }} / {{ mark.subject.max_marks }}</td>
+                                            <td>{{ mark.get_grade }}</td>
+                                            <td>
+                                                {% if mark.is_pass %}
+                                                    <span class="badge bg-success">Pass</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">Fail</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ mark.exam_date }}</td>
+                                            <td class="text-end">
+                                                <a href="{% url 'edit_mark' mark.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                                <a href="{% url 'delete_mark' mark.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light border rounded">
+                                    <div class="text-muted">Total Marks</div>
+                                    <div class="fs-5">{{ student.get_total_marks }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light border rounded">
+                                    <div class="text-muted">Average</div>
+                                    <div class="fs-5">{{ student.get_average_marks }}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 bg-light border rounded">
+                                    <div class="text-muted">Overall %</div>
+                                    <div class="fs-5">{{ student.get_percentage }}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info mb-0">No marks recorded yet. Click "Add Mark" to create one.</div>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

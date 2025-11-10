@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+env/
+.venv/
+ENV/
+
+# Django
+*.log
+media/
+staticfiles/
+static_root/
+local_settings.py
+
+# SQLite database (ignore by default; remove this if you want to commit the DB)
+db.sqlite3
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Byte-compiled / cache
+.pytest_cache/
+.mypy_cache/
+
+# Build
+build/
+dist/
+
+# Project artifacts
+django_code_snapshot.docx
+create_docx_from_txt.ps1
